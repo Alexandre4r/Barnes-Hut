@@ -18,5 +18,5 @@ def update_bodies(b_array, t):
         body.acc = (fx/body.m, fy/body.m)
         body.vlc = (body.vlc[0] + body.acc[0] * T_STEP, body.vlc[1] + body.acc[1] * T_STEP)
         body.x = body.x + body.vlc[0] * T_STEP
-        body.y = body.y + body.vlc[0] * T_STEP
+        body.y = body.y + body.vlc[1] * T_STEP
     return

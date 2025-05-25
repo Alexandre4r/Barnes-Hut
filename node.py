@@ -75,18 +75,14 @@ class Node:
 
         if self.b_array is not None:
             for body in self.b_array:
-                self.com[0] += body.m * body.x
-                self.com[1] += body.m * body.y
-            self.com[0] /= self.m
-            self.com[1] /= self.m
+                self.com = (self.com[0] + body.m * body.x, self.com[1] + body.m * body.y)
+            self.com = (self.com[0] / self.m, self.com[1] / self.m)
 
         elif self.child is not None:
             for child in self.child:
                 child.center_of_mass()
-                self.com[0] += child.m * child.com[0]
-                self.com[1] += child.m * child.com[1]
-            self.com[0] /= self.m
-            self.com[1] /= self.m
+                self.com = (self.com[0] + child.m * child.com[0], self.com[1] + child.m * child.com[1])
+            self.com = (self.com[0] / self.m, self.com[1] / self.m)
 
         return
 

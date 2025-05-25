@@ -8,6 +8,7 @@ def create_tree(b_array):
     t.node = Node(t.x, t.y, t.L)
     for body in b_array:
         t.node.insert(body)
+    t.node.center_of_mass()
     return t
 
 def update_bodies(b_array, t):
